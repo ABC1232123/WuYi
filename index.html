@@ -47,16 +47,30 @@
         .nav-container { max-width: 800px; margin: 0 auto; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;}
         .nav-btn {
             background: transparent; border: none; font-size: 1em; font-weight: 500;
-            color: var(--text-sub); cursor: pointer; transition: color 0.3s; padding: 5px 0;
-            position: relative;
+            color: var(--text-sub); cursor: pointer; transition: all 0.3s; padding: 5px 15px;
+            position: relative; border-radius: 20px;
         }
         .nav-btn:hover { color: #fff; }
+        
         .nav-btn.active { color: #fff; font-weight: 600; }
         .nav-btn.active::after {
             content: ''; position: absolute; bottom: -15px; left: 0; width: 100%;
             height: 2px; background: var(--theme-color); animation: slideIn 0.3s ease;
         }
         @keyframes slideIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+        /* 💥 高亮：专门针对“约稿”按钮的强引导发光特效 💥 */
+        .nav-btn.highlight-btn {
+            background: linear-gradient(135deg, #7c3aed, #db2777);
+            color: #fff !important;
+            box-shadow: 0 0 15px rgba(219, 39, 119, 0.4);
+            animation: pulseHighlight 2s infinite alternate;
+        }
+        .nav-btn.highlight-btn::after { display: none; }
+        @keyframes pulseHighlight {
+            0% { box-shadow: 0 0 10px rgba(219, 39, 119, 0.3); transform: scale(1); }
+            100% { box-shadow: 0 0 25px rgba(219, 39, 119, 0.6); transform: scale(1.05); }
+        }
 
         /* ================= 布局与卡片 ================= */
         .container { max-width: 800px; margin: 40px auto; padding: 0 20px; position: relative; z-index: 10; }
@@ -84,6 +98,9 @@
         li { margin-bottom: 12px; color: #a1a1a6; font-size: 0.95em; }
         .price { font-weight: 700; color: #fff; font-family: monospace; font-size: 1.1em;}
         
+        /* 删除线样式 */
+        .strike { text-decoration: line-through; color: #666; opacity: 0.7; }
+
         .winter-notice {
             display: none;
             background: rgba(239, 68, 68, 0.15); 
@@ -94,6 +111,24 @@
             margin-bottom: 20px; 
             font-size: 0.95em;
             text-align: center;
+        }
+
+        /* 💥 注意事项框 💥 */
+        .attention-box {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #c4b5fd;
+            line-height: 1.7;
+        }
+        .attention-box strong {
+            color: #fff;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.05em;
         }
 
         .btn-submit { display: block; width: 100%; text-align: center; background: #fff; color: #000; padding: 16px 0; border-radius: 12px; text-decoration: none; font-size: 1.05em; font-weight: 600; transition: all 0.3s; margin-top: 20px; border: none; cursor: pointer;}
@@ -139,7 +174,7 @@
         .modal-card h3 { margin-top: 0; color: #fff; font-size: 1.15em; text-align: center; margin-bottom: 15px; }
 
         @media (max-width: 600px) {
-            .nav-container { gap: 15px; } .nav-btn { font-size: 0.9em; }
+            .nav-container { gap: 15px; } .nav-btn { font-size: 0.9em; padding: 5px 10px;}
             .card { padding: 25px 20px; } .status-panel { flex-direction: column; gap: 15px; }
             .music-player { bottom: 10px; left: 10px; padding: 8px 15px; }
         }
@@ -157,7 +192,7 @@
     <div class="nav-container">
         <button class="nav-btn active" onclick="switchPage('home', this)">首页</button>
         <button class="nav-btn" onclick="switchPage('gallery', this)">画廊</button>
-        <button class="nav-btn" onclick="switchPage('commission', this)">约稿</button>
+        <button class="nav-btn highlight-btn" onclick="switchPage('commission', this)">约稿</button>
         <button class="nav-btn" onclick="switchPage('about', this)">关于我</button>
     </div>
 </div>
@@ -167,7 +202,8 @@
     <div id="page-home" class="page-section active">
         <div class="card" style="text-align: center; padding: 60px 40px;">
             <h1>ABOUT - 伍壹</h1>
-            <p style="font-size: 1.1em; color: #a78bfa;">目前高二在读~非常喜爱各种毛茸茸的物件！</p>
+            <!-- 修改了首页的文案 -->
+            <p style="font-size: 1.1em; color: #a78bfa;">你好呀！欢迎来到伍壹的个人博客兼约稿网站~</p>
         </div>
     </div>
 
@@ -191,31 +227,38 @@
         <div class="card">
             <h2>约稿说明</h2>
 
-            <!-- 冬季涨价公告（页面内显示） -->
             <div id="winterNotice" class="winter-notice">
-                ❄️ 冬季加价公告：11月16日0时起，因天气转凉，绘画冻手，所有价格均乘以 1.5。
+                ❄️ 季节加价公告：因各种元素，从 11月16日 起，一直到春节当天（2月6日），所有价格均乘以 1.5。
             </div>
 
             <div class="status-panel">
                 <div class="status-item"><div class="label">Status</div><div class="value green">接单中</div></div>
-                <div class="status-item"><div class="label">Queue</div><div class="value">16 人</div></div>
-                <div class="status-item"><div class="label">Delivery</div><div class="value" style="font-size: 0.9em; padding-top: 4px;">3周内</div></div>
+                <!-- 排单人数改成了 11 -->
+                <div class="status-item"><div class="label">Queue</div><div class="value">11 人</div></div>
             </div>
 
             <ul id="priceList">
                 <li>头像：<span class="price" id="p-avatar">20</span> / p</li>
                 <li>立绘：单人 <span class="price" id="p-single">80</span> / 双人 <span class="price" id="p-double">140</span> / 三人 <span class="price" id="p-triple">200</span></li>
-                <li>壁纸类：<span class="price" id="p-wallpaper">240</span> / p</li>
+                <!-- 用横线划掉壁纸类 -->
+                <li class="strike">壁纸类：240 / p</li>
             </ul>
             
             <h2 style="margin-top: 30px; font-size: 1.1em;">须知</h2>
             <ul>
-                <li>工期：提交排单后三周内画出。</li>
                 <li><b>商用×2，买断×3</b></li>
+                <!-- PSD 价格改成乘2 -->
+                <li>可自行二改（PSD 价格 ×2）</li>
                 <li style="color: #fca5a5;">拒绝：完美主义、AI。</li>
             </ul>
+
+            <div class="attention-box">
+                <strong>📌 注意事项：</strong>
+                可能会有轻微色差，色调会偏紫一点。<br>
+                如有吸色需求，请提前在要求那些写明。
+            </div>
             
-            <div style="background: rgba(139, 92, 246, 0.1); border-radius: 12px; padding: 16px; margin-top: 25px; font-size: 0.9em; color: #c4b5fd;">
+            <div style="background: rgba(139, 92, 246, 0.1); border-radius: 12px; padding: 16px; margin-top: 20px; font-size: 0.9em; color: #c4b5fd;">
                 🔒 <b>排单提示：</b>如果没有及时回复，可能是排单已经截止，或者我正在上学。
             </div>
 
@@ -274,10 +317,10 @@
         <h3>📋 确认一下，再填写表单~</h3>
         <div style="background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; font-size: 0.9em; margin-bottom: 20px;">
             <p id="modalWinterNotice" style="display:none; color: #fca5a5; font-weight: bold; margin-bottom: 8px;">
-                ❄️ 天气转凉，绘画冻手，现所有价格 ×1.5
+                ❄️ 因各种元素，从 11月16日 起至春节当天（2月6日），所有价格 ×1.5
             </p>
-            <p style="margin-bottom: 8px; color: #fff;"><b>价目参考：</b>头像 <span id="m-avatar">20</span> / 立绘单人 <span id="m-single">80</span>·双人 <span id="m-double">140</span>·三人 <span id="m-triple">200</span> / 壁纸 <span id="m-wallpaper">240</span></p>
-            <p style="margin-bottom: 8px; color: #fff;"><b>工期与规则：</b>排单后 3 周内出图；可自行二改（PSD +20r）；<span style="color: #fca5a5;">商用×2，买断×3</span></p>
+            <p style="margin-bottom: 8px; color: #fff;"><b>价目参考：</b>头像 <span id="m-avatar">20</span> / 立绘单人 <span id="m-single">80</span>·双人 <span id="m-double">140</span>·三人 <span id="m-triple">200</span></p>
+            <p style="margin-bottom: 8px; color: #fff;"><b>规则：</b>可自行二改（PSD ×2）；<span style="color: #fca5a5;">商用×2，买断×3</span></p>
             <p style="margin-bottom: 0; color: #fca5a5;"><b>拒绝项：</b>完美主义、AI</p>
         </div>
         <div style="display: flex; gap: 12px;">
@@ -287,12 +330,12 @@
     </div>
 </div>
 
-<!-- 专门在进约稿页面时弹出的涨价通知弹窗 -->
+<!-- 涨价通知弹窗 -->
 <div id="priceIncreaseModal" class="modal-overlay" style="display: none;">
     <div class="modal-card" style="text-align: center;">
-        <h3>❄️ 冬季加价通知</h3>
+        <h3>❄️ 季节加价通知</h3>
         <p style="color: #fca5a5; font-size: 1.05em; font-weight: bold; margin: 20px 0;">
-            11月16日0时起，因天气转凉，绘画冻手，所有价格均乘以 1.5。
+            因各种元素，从 11月16日 起一直到春节当天（2月6日），所有价格均乘以 1.5。
         </p>
         <button onclick="closePriceIncreaseModal()" class="btn-submit" style="margin-top: 10px; background: #8b5cf6; color: #fff;">我知道了</button>
     </div>
@@ -321,16 +364,18 @@
     // ================= 核心功能：动态检测时间并涨价 =================
     function checkWinterPrice() {
         const now = new Date();
-        const targetDate = new Date(now.getFullYear(), 10, 16); // 10代表11月，16代表日期
         
-        if (now >= targetDate) {
+        const startDate = new Date(now.getFullYear(), 10, 16); 
+        const endDate = new Date(now.getFullYear() + 1, 1, 6); 
+
+        if (now >= startDate && now < endDate) {
             document.getElementById('winterNotice').style.display = 'block';
             document.getElementById('modalWinterNotice').style.display = 'block';
 
-            const prices = { 'p-avatar': 20, 'p-single': 80, 'p-double': 140, 'p-triple': 200, 'p-wallpaper': 240 };
+            const prices = { 'p-avatar': 20, 'p-single': 80, 'p-double': 140, 'p-triple': 200 };
             for (let id in prices) document.getElementById(id).innerText = prices[id] * 1.5;
 
-            const modalPrices = { 'm-avatar': 20, 'm-single': 80, 'm-double': 140, 'm-triple': 200, 'm-wallpaper': 240 };
+            const modalPrices = { 'm-avatar': 20, 'm-single': 80, 'm-double': 140, 'm-triple': 200 };
             for (let id in modalPrices) document.getElementById(id).innerText = modalPrices[id] * 1.5;
         }
     }
@@ -339,31 +384,33 @@
     // ================= 页面切换与专属弹窗触发 =================
     function switchPage(pageId, btnElement) {
         document.querySelectorAll('.page-section').forEach(page => page.classList.remove('active'));
-        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            if(!btn.classList.contains('highlight-btn')) {
+                btn.classList.remove('active');
+            }
+        });
+        
         document.getElementById('page-' + pageId).classList.add('active');
         btnElement.classList.add('active');
 
-        // 如果点击的是“约稿”，检查时间并弹窗
         if (pageId === 'commission') {
             checkPriceIncreaseNotice();
         }
     }
 
-    // 检查是否弹出涨价通知
     function checkPriceIncreaseNotice() {
         const now = new Date();
-        const targetDate = new Date(now.getFullYear(), 10, 16); 
+        const startDate = new Date(now.getFullYear(), 10, 16); 
+        const endDate = new Date(now.getFullYear() + 1, 1, 6); 
         
-        // 时间到了，且用户本次浏览还没关过这个弹窗
-        if (now >= targetDate && !sessionStorage.getItem('priceNoticeClosed')) {
+        if (now >= startDate && now < endDate && !sessionStorage.getItem('priceNoticeClosed')) {
             document.getElementById('priceIncreaseModal').style.display = 'flex';
         }
     }
 
-    // 关闭涨价通知弹窗
     function closePriceIncreaseModal() {
         document.getElementById('priceIncreaseModal').style.display = 'none';
-        // 记录一下，当前会话不再弹（用户刷新网页会重新弹）
         sessionStorage.setItem('priceNoticeClosed', 'true');
     }
 
