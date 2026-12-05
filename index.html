@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABOUT - 伍壹的个人博客兼约稿网站</title>
-<meta name="description" content="你好呀！欢迎来到伍壹的个人博客兼约稿网站~">
+<title>Welcome - 伍壹的小站</title>
+<meta name="description" content="欢迎来到伍壹的个人博客兼约稿网站~">
 
 <script>
   (function () {
@@ -12,15 +12,13 @@
       var saved = localStorage.getItem('theme');
       var light = window.matchMedia('(prefers-color-scheme: light)').matches;
       document.documentElement.dataset.theme = saved || (light ? 'light' : 'dark');
-      var accent = localStorage.getItem('accent');
-      if (accent) document.documentElement.dataset.accent = accent;
     } catch (e) {}
   })();
 </script>
 
 <style>
 /* =========================================================
-   0. 变量
+   0. 核心变量
    ========================================================= */
 :root{
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -36,7 +34,6 @@
   --danger:        #f87171;
 
   --ease:      cubic-bezier(.22, 1, .36, 1);
-  --ease-soft: cubic-bezier(.4, 0, .2, 1);
   --spring:    cubic-bezier(.34, 1.56, .64, 1);
   --radius:    22px;
 }
@@ -90,12 +87,9 @@ body{
   -webkit-font-smoothing: antialiased;
   transition: background-color .6s var(--ease), color .6s var(--ease);
 }
-::selection{ background: var(--accent); color:#fff; }
 a{ color: inherit; text-decoration: none; }
 button{ font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-input{ font: inherit; }
 ul{ list-style: none; }
-mark{ background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 0 3px; }
 
 ::-webkit-scrollbar{ width: 10px; height: 10px; }
 ::-webkit-scrollbar-track{ background: transparent; }
@@ -103,7 +97,7 @@ mark{ background: var(--accent-soft); color: var(--accent); border-radius: 4px; 
 ::-webkit-scrollbar-thumb:hover{ background: var(--accent); background-clip: content-box; }
 
 /* =========================================================
-   1. 全局特效
+   1. 极致华丽特效
    ========================================================= */
 body::after{
   content:''; position: fixed; inset: 0; z-index: 9990; pointer-events: none;
@@ -125,19 +119,19 @@ body::after{
   100% { transform: translate3d(-3%,2.5%,0) scale(1.02); }
 }
 
-/* 加载 */
+/* 加载动画 */
 .loader{ position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; gap: 22px; background: var(--bg); transition: opacity .8s var(--ease), visibility .8s; }
 .loader.done{ opacity:0; visibility: hidden; }
 .loader-mark{ font-family: var(--font-serif); font-size: 1.7rem; letter-spacing: .55em; text-indent: .55em; background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent-3)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 2s linear infinite; }
 @keyframes shine{ to{ background-position: 200% 0; } }
 .loader-track{ width: 160px; height: 2px; border-radius: 99px; background: var(--border); overflow: hidden; }
-.loader-track span{ display: block; height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .3s var(--ease-soft); }
+.loader-track span{ display: block; height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .3s var(--ease); }
 
 /* 进度条 */
 .progress{ position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 400; pointer-events: none; }
 .progress span{ display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3)); box-shadow: 0 0 14px var(--accent); }
 
-/* 光标 */
+/* 鼠标跟随 */
 .cursor-ring{ position: fixed; top: 0; left: 0; width: 30px; height: 30px; border: 1.5px solid var(--accent); border-radius: 50%; pointer-events: none; z-index: 9000; opacity: 0; transition: width .4s var(--spring), height .4s var(--spring), background .4s var(--ease), opacity .35s var(--ease), border-color .4s var(--ease); }
 .cursor-dot{ position: fixed; top: 0; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); pointer-events: none; z-index: 9001; opacity: 0; transition: opacity .3s var(--ease), transform .2s var(--ease); }
 body.has-cursor .cursor-ring, body.has-cursor .cursor-dot{ opacity: .9; }
@@ -146,7 +140,7 @@ body.has-cursor .cursor-ring, body.has-cursor .cursor-dot{ opacity: .9; }
 .cursor-ring.text::after{ content: attr(data-label); position: absolute; inset: 0; display: grid; place-items: center; font-size: .62rem; letter-spacing: .08em; color: var(--accent); font-weight: 600; }
 
 /* =========================================================
-   2. 顶部群号横幅 & 导航
+   2. 顶部导航
    ========================================================= */
 .group-banner{
   background: linear-gradient(90deg, var(--accent), var(--accent-3)); color: #fff;
@@ -177,7 +171,7 @@ body.has-cursor .cursor-ring, body.has-cursor .cursor-dot{ opacity: .9; }
 .nav-links a.active{ color: var(--text); }
 .nav-links a.active::after{ content: ''; position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; border-radius: 50%; transform: translateX(-50%); background: var(--accent); box-shadow: 0 0 8px var(--accent); }
 
-/* 高亮按钮 */
+/* 约稿高亮按钮 */
 .nav-links a.highlight-btn {
   background: linear-gradient(135deg, #7c3aed, #db2777); color: #fff !important;
   box-shadow: 0 0 15px rgba(219, 39, 119, 0.4); animation: pulseHighlight 2s infinite alternate;
@@ -189,39 +183,41 @@ body.has-cursor .cursor-ring, body.has-cursor .cursor-dot{ opacity: .9; }
 }
 
 .nav-actions{ display: flex; align-items: center; gap: 7px; }
-.icon-btn{ position: relative; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text-dim); backdrop-filter: blur(10px); transition: color .35s var(--ease), border-color .35s var(--ease), transform .45s var(--spring), box-shadow .35s var(--ease), background .35s var(--ease); }
-.icon-btn:hover{ color: var(--text); border-color: var(--border-strong); background: var(--surface-hover); box-shadow: 0 10px 28px -10px var(--glow); }
-.icon-btn:active{ transform: scale(.92); }
+.icon-btn{ position: relative; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text-dim); backdrop-filter: blur(10px); transition: all .35s var(--ease); }
+.icon-btn:hover{ color: var(--text); border-color: var(--border-strong); background: var(--surface-hover); box-shadow: 0 10px 28px -10px var(--glow); transform: scale(1.05); }
 .icon-btn svg{ width: 17px; height: 17px; }
 html[data-theme="dark"]  .icon-sun{ display: none; }
 html[data-theme="light"] .icon-moon{ display: none; }
 
 /* =========================================================
-   3. Hero
+   3. 首屏（大屏打招呼）
    ========================================================= */
-main, .footer{ position: relative; z-index: 1; }
+main{ position: relative; z-index: 1; }
 .hero{ position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 150px clamp(20px, 5vw, 56px) 120px; overflow: hidden; }
 .hero-inner{ will-change: transform, opacity; }
 .badge{ display: inline-flex; align-items: center; gap: 9px; padding: 7px 18px; margin-bottom: 34px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); font-size: .8rem; color: var(--text-dim); backdrop-filter: blur(10px); opacity: 0; }
 .badge i{ width: 6px; height: 6px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: pulse 2.2s ease-in-out infinite; }
 @keyframes pulse{ 0%,100%{ opacity: 1; transform: scale(1); } 50%{ opacity: .45; transform: scale(.8); } }
 
-.hero h1{ font-family: var(--font-serif); font-size: clamp(2.4rem, 7vw, 5rem); font-weight: 700; line-height: 1.18; letter-spacing: -.01em; margin-bottom: 30px; }
+.hero h1{ font-family: var(--font-serif); font-size: clamp(3rem, 9vw, 6.5rem); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 30px; }
 .hero h1 .line{ display: block; }
 .hero h1 .word{ display: inline-block; opacity: 0; transform: translateY(.5em) rotateX(-40deg); transform-origin: 50% 100%; will-change: transform, opacity; }
 .hero h1 .line:nth-child(2) .word{ background: linear-gradient(120deg, var(--accent) 8%, var(--accent-2) 55%, var(--accent-3) 96%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gradientShift 6s ease-in-out infinite alternate; }
 @keyframes gradientShift{ to{ background-position: 100% 0; } }
 @keyframes wordIn{ to{ opacity: 1; transform: none; } }
 
-.hero-sub{ max-width: 620px; margin: 0 auto 46px; font-size: clamp(.98rem, 1.6vw, 1.1rem); color: var(--text-dim); opacity: 0; }
-
+.hero-sub{ max-width: 620px; margin: 0 auto 46px; font-size: clamp(1rem, 2vw, 1.3rem); color: var(--text-dim); opacity: 0; }
 body.loaded .badge        { animation: fadeUp .8s var(--ease) .15s forwards; }
 body.loaded .hero h1 .word{ animation: wordIn .95s var(--ease) forwards; }
 body.loaded .hero-sub     { animation: fadeUp .9s var(--ease) .9s forwards; }
 @keyframes fadeUp{ from{ opacity: 0; transform: translateY(22px); } to  { opacity: 1; transform: none; } }
 
+.scroll-hint{ position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: .68rem; letter-spacing: .32em; text-transform: uppercase; color: var(--text-faint); opacity: 0; animation: fadeUp 1s var(--ease) 1.5s forwards; }
+.scroll-hint::after{ content: ''; width: 1px; height: 46px; background: linear-gradient(var(--text-faint), transparent); animation: scrollLine 2.2s ease-in-out infinite; }
+@keyframes scrollLine{ 0%,100%{ transform: scaleY(.35); opacity: .35; transform-origin: top; } 50%{ transform: scaleY(1); opacity: 1; transform-origin: top; } }
+
 /* =========================================================
-   4. 区块通用
+   4. 通用区块与卡片
    ========================================================= */
 .section{ max-width: 1180px; margin: 0 auto; padding: clamp(80px, 11vw, 140px) clamp(20px, 5vw, 56px); }
 .section-head{ margin-bottom: 56px; text-align: center;}
@@ -231,24 +227,34 @@ body.loaded .hero-sub     { animation: fadeUp .9s var(--ease) .9s forwards; }
 .reveal{ opacity: 0; transform: translateY(38px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
 .reveal.in{ opacity: 1; transform: none; }
 
-.panel{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(24px, 5vw, 40px); transition: all .5s var(--ease); backdrop-filter: blur(10px); }
-.panel:hover { border-color: var(--accent-border); box-shadow: var(--shadow-card); }
+.panel{ background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(24px, 5vw, 40px); transition: all .5s var(--ease); backdrop-filter: blur(10px); box-shadow: var(--shadow-card); }
+.panel:hover { border-color: var(--accent-border); transform: translateY(-4px); box-shadow: 0 40px 80px -40px var(--glow); }
 
 /* =========================================================
-   5. 关于我
+   5. 约稿区
    ========================================================= */
-.about-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
-@media (max-width: 800px){ .about-grid { grid-template-columns: 1fr; } }
-.about-text p{ color: var(--text-dim); font-size: 1.02rem; margin-bottom: 20px; }
-.about-text strong{ color: var(--text); font-weight: 600; }
+.commission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+@media (max-width: 800px) { .commission-grid { grid-template-columns: 1fr; } }
 
-.tags-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
-.tag { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 6px 16px; border-radius: 99px; font-size: 0.9em; transition: transform 0.3s; }
-.tag:hover { transform: translateY(-2px); border-color: var(--accent-border); }
-.tag.dislike { background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+.status-panel { display: flex; justify-content: space-around; background: var(--bg-soft); border: 1px solid var(--border); padding: 20px; border-radius: 16px; margin-bottom: 25px; text-align: center;}
+.status-item .label { font-size: 0.8em; color: var(--text-dim); text-transform: uppercase; }
+.status-item .value { font-weight: 700; color: var(--text); font-size: 1.4em; margin-top: 5px; }
+.status-item .value.green { color: var(--ok); }
+
+.price-list { padding: 0; }
+.price-list li { margin-bottom: 14px; color: var(--text-dim); font-size: 1.1em; display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border); padding-bottom: 10px;}
+.price { font-weight: 800; color: var(--accent-2); font-family: monospace; font-size: 1.3em;}
+
+.winter-notice { display: block; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); color: var(--danger); padding: 15px; border-radius: 16px; margin-bottom: 25px; text-align: center; font-weight: 600; }
+.attention-box { background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 16px; padding: 20px; margin-top: 25px; font-size: 0.95em; color: var(--text); line-height: 1.7; }
+.attention-box strong { color: var(--accent-2); display: block; margin-bottom: 8px; font-size: 1.05em; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 32px; border-radius: 99px; font-size: 1rem; font-weight: 600; transition: all .4s var(--spring); cursor: pointer; }
+.btn-primary { background: linear-gradient(120deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 14px 36px -14px var(--accent); width: 100%; border: none; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 22px 52px -16px var(--accent); }
 
 /* =========================================================
-   6. 画廊
+   6. 画廊区
    ========================================================= */
 .gallery-nav { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
 .gallery-nav-btn { padding: 10px 24px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); color: var(--text-dim); cursor: pointer; transition: all 0.3s; }
@@ -265,30 +271,17 @@ body.loaded .hero-sub     { animation: fadeUp .9s var(--ease) .9s forwards; }
 .img-container::before { content: '🔒'; position: absolute; top: 10px; right: 10px; z-index: 2; background: rgba(0,0,0,0.6); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; backdrop-filter: blur(4px); }
 
 /* =========================================================
-   7. 约稿面板
+   7. 关于我
    ========================================================= */
-.commission-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-@media (max-width: 800px) { .commission-grid { grid-template-columns: 1fr; } }
-
-.status-panel { display: flex; justify-content: space-around; background: var(--bg-soft); border: 1px solid var(--border); padding: 20px; border-radius: 16px; margin-bottom: 25px; text-align: center;}
-.status-item .label { font-size: 0.8em; color: var(--text-dim); text-transform: uppercase; }
-.status-item .value { font-weight: 700; color: var(--text); font-size: 1.2em; margin-top: 5px; }
-.status-item .value.green { color: var(--ok); }
-
-.price-list { padding: 0; }
-.price-list li { margin-bottom: 14px; color: var(--text-dim); font-size: 1.05em; display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border); padding-bottom: 8px;}
-.price { font-weight: 700; color: var(--accent-2); font-family: monospace; font-size: 1.2em;}
-
-.winter-notice { display: block; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); color: var(--danger); padding: 15px; border-radius: 16px; margin-bottom: 25px; text-align: center; font-size: 0.95em; }
-.attention-box { background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 16px; padding: 20px; margin-top: 25px; font-size: 0.95em; color: var(--text); line-height: 1.7; }
-.attention-box strong { color: var(--accent-2); display: block; margin-bottom: 8px; font-size: 1.05em; }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 32px; border-radius: 99px; font-size: 1rem; font-weight: 600; transition: all .4s var(--spring); cursor: pointer; }
-.btn-primary { background: linear-gradient(120deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 14px 36px -14px var(--accent); width: 100%; border: none; }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 22px 52px -16px var(--accent); }
+.about-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+@media (max-width: 800px){ .about-grid { grid-template-columns: 1fr; } }
+.tags-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
+.tag { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 8px 18px; border-radius: 99px; font-size: 0.95em; transition: transform 0.3s; }
+.tag:hover { transform: translateY(-2px); border-color: var(--accent-border); }
+.tag.dislike { background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.2); color: #fca5a5; }
 
 /* =========================================================
-   8. 全屏看图 & 弹窗
+   8. 弹窗
    ========================================================= */
 .reader { position: fixed; inset: 0; z-index: 800; display: flex; align-items: center; justify-content: center; padding: clamp(0px, 4vw, 56px); opacity: 0; visibility: hidden; transition: opacity .5s var(--ease), visibility .5s; }
 .reader.open { opacity: 1; visibility: visible; }
@@ -332,6 +325,23 @@ body.loaded .hero-sub     { animation: fadeUp .9s var(--ease) .9s forwards; }
 </head>
 <body>
 
+<!-- 加载 -->
+<div class="loader" id="loader">
+  <div class="loader-mark">WELCOME</div>
+  <div class="loader-track"><span id="loaderBar"></span></div>
+</div>
+
+<!-- 进度 -->
+<div class="progress"><span id="progressBar"></span></div>
+
+<!-- 光标 -->
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- 背景 -->
+<div class="aurora"></div>
+<canvas id="bg-canvas"></canvas>
+
 <!-- 顶部群号横幅 -->
 <div class="group-banner" onclick="copyGroup()">
   🌟 伍壹的委托交流群：1108360511 (点击一键复制)
@@ -339,12 +349,12 @@ body.loaded .hero-sub     { animation: fadeUp .9s var(--ease) .9s forwards; }
 
 <!-- 导航 -->
 <header class="nav" id="nav">
-  <a class="logo" href="#home">ABOUT - 伍壹</a>
+  <a class="logo" href="#home">伍壹的小站</a>
   <nav class="nav-links">
     <a href="#home" class="active" onclick="goTo(event, 'home')">首页</a>
-    <a href="#about" onclick="goTo(event, 'about')">关于我</a>
-    <a href="#gallery" onclick="goTo(event, 'gallery')">画廊</a>
     <a href="#commission" class="highlight-btn" onclick="goTo(event, 'commission')">约稿</a>
+    <a href="#gallery" onclick="goTo(event, 'gallery')">画廊</a>
+    <a href="#about" onclick="goTo(event, 'about')">关于我</a>
   </nav>
   <div class="nav-actions">
     <button class="icon-btn" id="themeBtn" aria-label="切换主题" title="切换主题">
@@ -355,93 +365,26 @@ body.loaded .hero-sub     { animation: fadeUp .9s var(--ease) .9s forwards; }
 </header>
 
 <main>
-  <!-- 首页 -->
+  <!-- 1. 首屏大屏（只打招呼） -->
   <section class="hero" id="home">
     <div class="hero-inner">
-      <div class="badge"><i></i> 欢迎来到伍壹的个人博客兼约稿网站~</div>
+      <div class="badge"><i></i> 欢迎光临</div>
       <h1>
         <span class="line">
-          <span class="word" style="animation-delay:.10s">目前</span>
-          <span class="word" style="animation-delay:.16s">高二</span>
-          <span class="word" style="animation-delay:.22s">在读</span>
-          <span class="word" style="animation-delay:.28s">~</span>
+          <span class="word" style="animation-delay:.10s">HELLO,</span>
+          <span class="word" style="animation-delay:.25s">WELCOME</span>
         </span>
         <span class="line">
-          <span class="word" style="animation-delay:.48s">非常</span>
-          <span class="word" style="animation-delay:.54s">喜爱</span>
-          <span class="word" style="animation-delay:.60s">毛茸茸</span>
-          <span class="word" style="animation-delay:.66s">的物件</span>
+          <span class="word" style="animation-delay:.40s">TO MY</span>
+          <span class="word" style="animation-delay:.55s">SPACE</span>
         </span>
       </h1>
-      <p class="hero-sub">
-        最喜欢的歌手是 YOASOBI，最喜欢的歌曲是 YOASOBI 的《安可》。最喜欢的音乐风格是 dnB 和 Frenchcore。
-      </p>
+      <p class="hero-sub">欢迎来到伍壹的个人博客兼约稿网站~ 请随意逛逛。</p>
     </div>
+    <div class="scroll-hint">scroll</div>
   </section>
 
-  <!-- 关于我 -->
-  <section class="section" id="about">
-    <div class="section-head reveal">
-      <span class="kicker">About Me</span>
-      <h2>你好呀，我叫伍壹！</h2>
-    </div>
-
-    <div class="about-grid">
-      <div class="reveal" style="transition-delay:.08s">
-        <div class="panel" style="height: 100%;">
-          <h3 style="margin-bottom: 20px; color: var(--text);">喜欢的杂七杂八</h3>
-          <div class="tags-wrap">
-            <span class="tag">毛绒玩偶</span>
-            <span class="tag">各种稀奇古怪的小装饰物</span>
-            <span class="tag">恶魔</span>
-            <span class="tag">音乐</span>
-            <span class="tag">Minecraft</span>
-            <span class="tag">音游</span>
-            <span class="tag">床</span>
-            <span class="tag">绘画</span>
-            <span class="tag">香菜</span>
-            <span class="tag">生菜</span>
-            <span class="tag">花甲粉</span>
-            <span class="tag">百香果饮料</span>
-          </div>
-          <h3 style="margin: 35px 0 20px; color: var(--text);">讨厌的事</h3>
-          <div class="tags-wrap">
-            <span class="tag dislike">盲目地造神</span>
-            <span class="tag dislike">捧杀</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="reveal" style="transition-delay:.16s">
-        <div class="panel" style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
-          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" style="margin-bottom: 20px;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-          <h3 style="color: var(--text); margin-bottom: 10px;">想看我的日常？</h3>
-          <p style="color: var(--text-dim); margin-bottom: 25px;">欢迎来我的 QQ 空间逛逛！</p>
-          <a href="https://user.qzone.qq.com/2319244051/infocenter?via=toolbar" target="_blank" class="btn btn-primary" style="width: auto; padding: 12px 30px;">🚪 进入我的 QQ 空间</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 画廊 -->
-  <section class="section" id="gallery">
-    <div class="section-head reveal">
-      <span class="kicker">Gallery</span>
-      <h2>作品展示</h2>
-    </div>
-    <div class="panel reveal" style="transition-delay:.08s">
-      <div class="gallery-nav">
-        <button class="gallery-nav-btn active" onclick="switchGallery('avatar', this)">头像</button>
-        <button class="gallery-nav-btn" onclick="switchGallery('single', this)">单人立绘</button>
-        <button class="gallery-nav-btn" onclick="switchGallery('double', this)">双人立绘</button>
-      </div>
-      <div id="gallery-avatar" class="gallery-grid active"></div>
-      <div id="gallery-single" class="gallery-grid"></div>
-      <div id="gallery-double" class="gallery-grid"></div>
-    </div>
-  </section>
-
-  <!-- 约稿 -->
+  <!-- 2. 约稿（排在最前面） -->
   <section class="section" id="commission">
     <div class="section-head reveal">
       <span class="kicker">Commission</span>
@@ -490,13 +433,82 @@ body.loaded .hero-sub     { animation: fadeUp .9s var(--ease) .9s forwards; }
       </div>
     </div>
   </section>
+
+  <!-- 3. 画廊 -->
+  <section class="section" id="gallery">
+    <div class="section-head reveal">
+      <span class="kicker">Gallery</span>
+      <h2>作品展示</h2>
+    </div>
+    <div class="panel reveal" style="transition-delay:.08s">
+      <div class="gallery-nav">
+        <button class="gallery-nav-btn active" onclick="switchGallery('avatar', this)">头像</button>
+        <button class="gallery-nav-btn" onclick="switchGallery('single', this)">单人立绘</button>
+        <button class="gallery-nav-btn" onclick="switchGallery('double', this)">双人立绘</button>
+      </div>
+      <div id="gallery-avatar" class="gallery-grid active"></div>
+      <div id="gallery-single" class="gallery-grid"></div>
+      <div id="gallery-double" class="gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- 4. 关于我（排在最后） -->
+  <section class="section" id="about">
+    <div class="section-head reveal">
+      <span class="kicker">About Me</span>
+      <h2>关于我</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="reveal" style="transition-delay:.08s">
+        <div class="panel" style="height: 100%;">
+          <p style="color: var(--text-dim); font-size: 1.05em; margin-bottom: 20px;">
+            你好呀，我叫伍壹！目前高二在读~非常喜爱各种毛茸茸的物件！
+          </p>
+          <p style="color: var(--text-dim); font-size: 1.05em; margin-bottom: 20px;">
+            最喜欢的歌手是 YOASOBI，最喜欢的歌曲是 YOASOBI 的《安可》。最喜欢的音乐风格是 dnB 和 Frenchcore。
+          </p>
+          
+          <h3 style="margin: 35px 0 20px; color: var(--text); font-size: 1.1em;">喜欢的杂七杂八</h3>
+          <div class="tags-wrap">
+            <span class="tag">毛绒玩偶</span>
+            <span class="tag">各种稀奇古怪的小装饰物</span>
+            <span class="tag">恶魔</span>
+            <span class="tag">音乐</span>
+            <span class="tag">Minecraft</span>
+            <span class="tag">音游</span>
+            <span class="tag">床</span>
+            <span class="tag">绘画</span>
+            <span class="tag">香菜</span>
+            <span class="tag">生菜</span>
+            <span class="tag">花甲粉</span>
+            <span class="tag">百香果饮料</span>
+          </div>
+          <h3 style="margin: 35px 0 20px; color: var(--text); font-size: 1.1em;">讨厌的事</h3>
+          <div class="tags-wrap">
+            <span class="tag dislike">盲目地造神</span>
+            <span class="tag dislike">捧杀</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="transition-delay:.16s">
+        <div class="panel" style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" style="margin-bottom: 20px;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+          <h3 style="color: var(--text); margin-bottom: 10px;">想看我的日常？</h3>
+          <p style="color: var(--text-dim); margin-bottom: 25px;">欢迎来我的 QQ 空间逛逛！</p>
+          <a href="https://user.qzone.qq.com/2319244051/infocenter?via=toolbar" target="_blank" class="btn btn-primary" style="width: auto; padding: 12px 30px;">🚪 进入我的 QQ 空间</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- 页脚 -->
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-brand">伍壹 (WuYi551)</div>
-    <div class="footer-bottom">© 2025 伍壹 · 保留所有权利</div>
+    <div class="footer-bottom">© 2026 伍壹 · 保留所有权利</div>
   </div>
 </footer>
 
@@ -568,15 +580,20 @@ body.loaded .hero-sub     { animation: fadeUp .9s var(--ease) .9s forwards; }
 
   // 加载动画
   const loader = $('#loader');
+  const loaderBar = $('#loaderBar');
   function finishLoading() {
     if (document.body.classList.contains('loaded')) return;
-    document.body.classList.add('loaded');
-    if(loader) {
-      loader.classList.add('done');
-      setTimeout(() => { loader.style.display = 'none'; }, 900);
-    }
+    if(loaderBar) loaderBar.style.width = '100%';
+    setTimeout(() => {
+      document.body.classList.add('loaded');
+      if(loader) {
+        loader.classList.add('done');
+        setTimeout(() => { loader.style.display = 'none'; }, 900);
+      }
+    }, 220);
   }
   window.addEventListener('load', () => setTimeout(finishLoading, 520));
+  setTimeout(() => { if(loaderBar) loaderBar.style.width = '70%'; }, 160);
   setTimeout(finishLoading, 3200);
 
   // 滚动导航
@@ -691,7 +708,7 @@ body.loaded .hero-sub     { animation: fadeUp .9s var(--ease) .9s forwards; }
     window.addEventListener('resize', () => { setTimeout(initParticles, 180); });
   }
 
-  // 导航滑动
+  // 导航点击
   function goTo(e, sectionId) {
     e.preventDefault();
     const el = document.getElementById(sectionId);
@@ -701,7 +718,7 @@ body.loaded .hero-sub     { animation: fadeUp .9s var(--ease) .9s forwards; }
     if (sectionId === 'commission') { checkPriceIncreaseNotice(); }
   }
 
-  // 画廊
+  // 画廊分类
   function switchGallery(category, btnElement) {
     $$('.gallery-grid').forEach(grid => grid.classList.remove('active'));
     $$('.gallery-nav-btn').forEach(btn => btn.classList.remove('active'));
@@ -754,7 +771,7 @@ body.loaded .hero-sub     { animation: fadeUp .9s var(--ease) .9s forwards; }
     });
   }
 
-  // 音乐
+  // 音乐播放
   const bgMusic = $('#bgMusic');
   const playBtn = $('#playBtn');
   let isPlaying = false;
@@ -773,8 +790,10 @@ body.loaded .hero-sub     { animation: fadeUp .9s var(--ease) .9s forwards; }
     }
   });
 
+  // 防右键
   document.addEventListener('contextmenu', event => event.preventDefault());
 
+  // 暴露全局
   window.goTo = goTo;
   window.switchGallery = switchGallery;
   window.openModal = openModal;
